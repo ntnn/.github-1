@@ -31,3 +31,5 @@ jobs:
           # how pedantic zizmor should be: regular, pedantic or auditor
           # https://docs.zizmor.sh/usage/#using-personas
           persona: auditor
+          # only upload to advanced security in public repos
+          advanced-security: ${{ github.event.repository.visibility == 'public' }}

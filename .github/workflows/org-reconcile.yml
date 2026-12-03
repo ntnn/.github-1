@@ -1,0 +1,125 @@
+---
+name: org-reconcile
+
+# org-reconcile reconciles the entire cloud-orchestration org.
+# First peribolos[0] runs and reconciles org and team memberships.
+# Then safe-settings[1] runs and reconciles org/repo configuration and
+# team assignments to repositories.
+#
+# [0]: https://docs.prow.k8s.io/docs/components/cli-tools/peribolos/
+# [1]: https://github.com/github-community-projects/safe-settings/
+
+on:
+  schedule:
+    - cron: '0 */4 * * *'
+  workflow_dispatch: {}
+  push:
+    branches:
+      - main
+    paths:
+      - 'org-reconcile/**'
+      - '.github/workflows/org-reconcile.yml'
+
+permissions:
+  contents: read
+
+env:
+  GHE_HOST: github.tools.sap
+  GH_ORG: openmcp
+  # ghcr.io/github-community-projects/safe-settings:3.0.0
+  SAFE_SETTINGS_IMAGE: ghcr.io/github-community-projects/safe-settings@sha256:02b59095dfa0d6155b3b02bae488222fd75ea8a8c1bf5a2e3d23dd825c9fa535
+  # docker.io/library/golang:1.27-alpine, for rendering the team files.
+  GO_IMAGE: docker.io/library/golang@sha256:70bd7ddea8b6cbe5d6943cde279d6b67feb10cc924fb9100d1d8757c1575b280
+
+jobs:
+  peribolos-sync:
+    runs-on:
+      - self-hosted
+    environment: org-reconcile
+    env:
+      PERIBOLOS_IMAGE: us-docker.pkg.dev/k8s-infra-prow/images/peribolos:v20260821-a61940897
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4.2.2
+        with:
+          persist-credentials: false
+
+      - id: app-token
+        uses: actions/create-github-app-token@bcd2ba49218906704ab6c1aa796996da409d3eb1 # v3.2.0
+        with:
+          client-id: ${{ secrets.ORG_RECONCILE_APP_ID }}
+          private-key: ${{ secrets.ORG_RECONCILE_PRIVATE_KEY }}
+          owner: cloud-orchestration
+
+      - name: Build peribolos config
+        run: |
+          mkdir -p "$RUNNER_TEMP/config" "$RUNNER_TEMP/gocache"
+          # The image runs as an unprivileged uid, so cache and module downloads need a writable path.
+          docker run --rm --user "$(id -u):$(id -g)" \
+            -v "$GITHUB_WORKSPACE:/src:ro" \
+            -v "$RUNNER_TEMP/config:/out" \
+            -v "$RUNNER_TEMP/gocache:/cache" \
+            -e GOCACHE=/cache/go -e GOPATH=/cache/gopath -e HOME=/cache/home \
+            -w /src/hack/peribolos-config \
+            "$GO_IMAGE" go run . \
+            --teams /src/org-reconcile/teams --org "$GH_ORG" --output /out/peribolos.yaml
+
+      - name: Reconcile org and team memberships
+        env:
+          WORKSPACE: ${{ github.workspace }}
+          CONFIG: ${{ runner.temp }}/config/peribolos.yaml
+          GITHUB_TOKEN: ${{ steps.app-token.outputs.token }}
+        run: |
+          # Team permissions on repositories are managed by safe-settings.
+          docker run --rm \
+            -v "${WORKSPACE}:/workspace:ro" \
+            -v "${CONFIG}:/config/peribolos.yaml:ro" \
+            -w /workspace \
+            -e GITHUB_TOKEN \
+            --entrypoint sh \
+            "$PERIBOLOS_IMAGE" \
+            -c 'umask 077; printf %s "$GITHUB_TOKEN" > /tmp/token; exec /ko-app/peribolos --github-token-path /tmp/token "$@"' sh \
+            --config-path /config/peribolos.yaml \
+            --github-endpoint "https://${GHE_HOST}/api/v3" \
+            --fix-org --fix-org-members --fix-teams --fix-team-members \
+            --fix-team-repos=false \
+            --min-admins=3 \
+            --maximum-removal-delta=0.25 \
+            --require-self=false \
+            --confirm \
+            --ignore-invitees \
+            --ignore-enterprise-teams # org membership comes from the declared teams alone
+
+  safe-settings-sync:
+    needs:
+      - peribolos-sync
+    runs-on:
+      - self-hosted
+    environment: safe-settings
+    steps:
+      # The job needs no config, only the API version patch under hack/.
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4.2.2
+        with:
+          persist-credentials: false
+          sparse-checkout: hack
+          sparse-checkout-cone-mode: false
+
+      - name: Full sync
+        run: |
+          docker run --rm \
+            -v "$GITHUB_WORKSPACE/hack/ghes-api-version.cjs:/patch/ghes-api-version.cjs:ro" \
+            -e APP_ID -e PRIVATE_KEY \
+            -e GH_ORG -e GHE_HOST -e GHE_PROTOCOL \
+            -e ADMIN_REPO -e CONFIG_PATH \
+            -e GITHUB_CLIENT_ID -e GITHUB_CLIENT_SECRET \
+            -e GHES_API_VERSION -e NODE_OPTIONS \
+            "$SAFE_SETTINGS_IMAGE" node ./full-sync.js
+        env:
+          GHE_PROTOCOL: https
+          APP_ID: ${{ vars.SAFE_SETTINGS_APP_ID }}
+          PRIVATE_KEY: ${{ secrets.SAFE_SETTINGS_PRIVATE_KEY }}
+          GITHUB_CLIENT_ID: ${{ vars.SAFE_SETTINGS_GITHUB_CLIENT_ID }}
+          GITHUB_CLIENT_SECRET: ${{ secrets.SAFE_SETTINGS_GITHUB_CLIENT_SECRET }}
+          ADMIN_REPO: .github
+          CONFIG_PATH: org-reconcile
+          GHES_API_VERSION: '2022-11-28'
+          NODE_OPTIONS: --require /patch/ghes-api-version.cjs

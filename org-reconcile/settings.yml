@@ -87,6 +87,8 @@ teams:
     permission: push
   - name: providers
     permission: push
+  - name: ghas-admin-security-validation-and-testing
+    permission: pull
 
 rulesets:
 

@@ -1,0 +1,200 @@
+repository:
+  name: internal-backlog
+  description: Internal backlog for issues regarding upstream https://github.com/openmcp-project
+  private: true
+  visibility: private
+  has_issues: true
+  has_projects: true
+  has_wiki: false
+  has_downloads: true
+  is_template: false
+  default_branch: main
+  allow_squash_merge: true
+  allow_merge_commit: true
+  allow_rebase_merge: true
+  allow_auto_merge: false
+  delete_branch_on_merge: false
+  allow_update_branch: false
+  squash_merge_commit_title: COMMIT_OR_PR_TITLE
+  squash_merge_commit_message: COMMIT_MESSAGES
+  merge_commit_title: MERGE_MESSAGE
+  merge_commit_message: PR_TITLE
+  web_commit_signoff_required: false
+  archived: false
+  security_and_analysis:
+    advanced_security:
+      status: enabled
+    secret_scanning:
+      status: enabled
+    secret_scanning_push_protection:
+      status: enabled
+    dependabot_security_updates:
+      status: disabled
+    secret_scanning_non_provider_patterns:
+      status: enabled
+labels:
+  - name: area/ocm
+    color: 184FA5
+    description: All Open Component Model related issues
+  - name: area/open-control-plane
+    color: 0052CC
+    description: All ManagedControlPlane related issues
+  - name: area/provider
+    color: FFA500
+    description: All Provider related issues
+  - name: area/webapp
+    color: 0052CC
+    description: All ManagedControlPlane UI related issues
+  - name: bug
+    color: d73a4a
+    description: Something isn't working
+  - name: documentation
+    color: 0075ca
+    description: Improvements or additions to documentation
+  - name: duplicate
+    color: cfd3d7
+    description: This issue or pull request already exists
+  - name: enhancement
+    color: a2eeef
+    description: New feature or request
+  - name: Events
+    color: E49DE7
+  - name: goal/commitment
+    color: f27501
+    description: Committed goal.
+  - name: goal/stretch
+    color: fbca04
+    description: Stretch goal.
+  - name: good first issue
+    color: d0eb99
+    description: 🪁 New to this repo? This is a good place to start
+  - name: Has parent
+    color: A5D760
+    description: task is lined to an epic
+  - name: help wanted
+    color: '008672'
+    description: Extra attention is needed
+  - name: invalid
+    color: e4e669
+    description: This doesn't seem right
+  - name: kind/bug
+    color: EE3939
+  - name: kind/epic
+    color: 2CE0BF
+    description: Epic covers multiple issues/tasks
+  - name: kind/feature-request
+    color: FFC933
+    description: 💡 Feature request from any stakeholder
+  - name: kind/initiative
+    color: fcba03
+    description: Larger than Epic
+  - name: kind/micro-delivery-group
+    color: 0E8A16
+  - name: kind/micro-delivery-task
+    color: 0E8A16
+    description: Task for a single Micro Delivery
+  - name: kind/question
+    color: D3D3D3
+    description: Just a question
+  - name: kind/roadmap
+    color: '181e15'
+  - name: kind/task
+    color: C2FCEE
+    description: General task that needs to be done.
+  - name: kind/user-story
+    color: FFF3B8
+    description: User story covers multiple Epics
+  - name: needs/design
+    color: c63f7b
+    description: 👨‍🎨 Ask Designer to get involved and support on UI/UX.
+  - name: needs/refinement
+    color: c63f7b
+    description: Estimate complexity with work-stream in refinement
+  - name: needs/tech-advice
+    color: '663177'
+    description: Outline technical tasks with Tech Lead
+  - name: needs/validation
+    color: '331561'
+    description: Verify Issue and Prio with PO
+  - name: On-Hold
+    color: D6FFFA
+    description: This item has been put on hold. Can be revisited in future.
+  - name: open#
+    color: aaaaaa
+  - name: priority/blocker
+    color: ff0f0f
+    description: Affected feature is completely inoperable
+  - name: priority/high
+    color: ff4545
+    description: Affected feature is broken
+  - name: priority/low
+    color: ffc2c2
+    description: Feature needs improvement, not urgent
+  - name: priority/medium
+    color: ff8383
+    description: Feature is broken, workaround available
+  - name: question
+    color: d876e3
+    description: Further information is requested
+  - name: region
+    color: 4287f5
+    description: 🌍 Epic coordinating roll-out to new region
+  - name: requires/author-action
+    color: FFA86C
+    description: Requires more input from issue creator.
+  - name: sig/core
+    color: 00a541
+    description: All topics related to the special interests group openMCP core
+  - name: sig/extensibility
+    color: 76a3e0
+    description: All topics related to special interests group openMCP extensibility
+  - name: sig/operations
+    color: d576e0
+    description: All topics related to operating this stack.
+  - name: wontfix
+    color: ffffff
+    description: This will not be worked on
+  - name: 📚 needs/user-assistance
+    color: c63f7b
+    description: Ask User-Assitance to get involved and support on wording, language etc. around this issue.
+teams:
+  - name: ghas-admin-security-validation-and-testing
+    permission: pull
+milestones:
+  - title: NS2 Shipment
+    description: "Planned initial MCP Shipment to NS2.\r\nShould include:\r\n- MCP Core, incl. new MCP Installer / Bootstrapper\r\n- Landscaper Service Provider\r\n- Crossplane Service Provider"
+    state: open
+  - title: Q4/25
+    state: closed
+  - title: Q1/26
+    state: closed
+  - title: Q2/26
+    state: closed
+  - title: Q3/26
+    state: closed
+  - title: Q4/26
+    state: open
+rulesets:
+  - name: 'Sentria blockers: main (511aae8b2c82)'
+    target: branch
+    enforcement: active
+    conditions:
+      ref_name:
+        exclude: []
+        include:
+          - refs/heads/main
+    rules:
+      - type: deletion
+      - type: non_fast_forward
+      - type: pull_request
+        parameters:
+          required_approving_review_count: 1
+          dismiss_stale_reviews_on_push: true
+          require_code_owner_review: false
+          require_last_push_approval: true
+          required_review_thread_resolution: true
+          allowed_merge_methods:
+            - merge
+            - squash
+            - rebase
+    bypass_actors: []

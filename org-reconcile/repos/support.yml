@@ -1,0 +1,254 @@
+repository:
+  name: support
+  description: Your central entry-point for any requests towards Open Control Plane & CloudOrchestrator and ManagedControlPlane!
+  homepage: https://support.canary-core.laasc.shoot.live.k8s-hana.ondemand.com
+  private: true
+  visibility: private
+  has_issues: true
+  has_projects: true
+  has_wiki: false
+  has_downloads: true
+  is_template: false
+  default_branch: main
+  allow_squash_merge: true
+  allow_merge_commit: true
+  allow_rebase_merge: true
+  allow_auto_merge: false
+  delete_branch_on_merge: false
+  allow_update_branch: false
+  squash_merge_commit_title: COMMIT_OR_PR_TITLE
+  squash_merge_commit_message: COMMIT_MESSAGES
+  merge_commit_title: MERGE_MESSAGE
+  merge_commit_message: PR_TITLE
+  web_commit_signoff_required: false
+  archived: false
+  security_and_analysis:
+    advanced_security:
+      status: enabled
+    secret_scanning:
+      status: enabled
+    secret_scanning_push_protection:
+      status: enabled
+    dependabot_security_updates:
+      status: disabled
+    secret_scanning_non_provider_patterns:
+      status: enabled
+labels:
+  - name: apiVersion/ControlPlane
+    color: d93f0b
+    description: V2 ControlPlane API version
+  - name: apiVersion/ManagedControlPlane
+    color: d93f0b
+    description: V1 ManagedControlPlane API version
+  - name: area/documentation
+    color: 0052cc
+    description: Documentation related
+  - name: area/Landscaper
+    color: 0052cc
+  - name: area/ocm
+    color: 184FA5
+    description: All Open Component Model related issues
+  - name: area/open-control-plane
+    color: 0052CC
+    description: All ManagedControlPlane related issues
+  - name: area/provider
+    color: FFA500
+    description: All Provider related issues
+  - name: area/security
+    color: 0052cc
+    description: Security related
+  - name: area/webapp
+    color: 0052CC
+    description: All ManagedControlPlane UI related issues
+  - name: feasibility/high
+    color: 615ac6
+    description: High feasibility
+  - name: feasibility/low
+    color: 615ac6
+    description: Low feasibility
+  - name: feasibility/medium
+    color: 615ac6
+    description: Medium feasibility
+  - name: goal/commitment
+    color: f27501
+    description: Committed goal.
+  - name: goal/stretch
+    color: fbca04
+    description: Stretch goal.
+  - name: good first issue
+    color: d0eb99
+    description: 🪁 New to this repo? This is a good place to start
+  - name: impact/high
+    color: 006b75
+    description: High impact
+  - name: impact/low
+    color: 006b75
+    description: Low impact
+  - name: impact/medium
+    color: 006b75
+    description: Medium impact
+  - name: kind/bug
+    color: EE3939
+  - name: kind/epic
+    color: 2CE0BF
+    description: Epic covers multiple issues/tasks
+  - name: kind/feature-request
+    color: FFC933
+    description: 💡 Feature request from any stakeholder
+  - name: kind/initiative
+    color: fcba03
+    description: Larger than Epic
+  - name: kind/question
+    color: D3D3D3
+    description: Just a question
+  - name: kind/resource-increase
+    color: d93f0b
+  - name: kind/task
+    color: C2FCEE
+    description: General task that needs to be done.
+  - name: kind/user-story
+    color: FFF3B8
+    description: User story covers multiple Epics
+  - name: landscape/canary
+    color: 0e8a16
+    description: 'legacy: don''t use'
+  - name: landscape/China/canary
+    color: 0e8a16
+    description: The China Canary landscape
+  - name: landscape/China/live
+    color: 0e8a16
+    description: The Chine live landscape
+  - name: landscape/dev
+    color: 0e8a16
+    description: 'legacy: don''t use'
+  - name: landscape/GDCA/cat
+    color: 0e8a16
+    description: The GDC-A CAT landscape
+  - name: landscape/live
+    color: 0e8a16
+    description: 'legacy: don''t use'
+  - name: landscape/SAP/canary
+    color: 0e8a16
+    description: The SAP Canary Landscape
+  - name: landscape/SAP/dev
+    color: 0e8a16
+    description: The SAP development landscape
+  - name: landscape/SAP/live
+    color: 0e8a16
+    description: The SAP Live landscape
+  - name: landscape/US50/canary
+    color: 0e8a16
+    description: The US50 Canary landscape
+  - name: move-to-btp
+    color: 0075ca
+    description: Migrate issue to SAP/crossplane-provider-btp
+  - name: move-to-cf
+    color: e4e669
+    description: Migrate issue to SAP/crossplane-provider-cloudfoundry
+  - name: move-to-provider
+    color: 0075ca
+    description: Migrate issue to provider-stream-items
+  - name: needs/design
+    color: c63f7b
+    description: 👨‍🎨 Ask Designer to get involved and support on UI/UX.
+  - name: needs/refinement
+    color: c63f7b
+    description: Estimate complexity with work-stream in refinement
+  - name: needs/tech-advice
+    color: '663177'
+    description: Outline technical tasks with Tech Lead
+  - name: needs/validation
+    color: '331561'
+    description: Verify Issue and Prio with PO
+  - name: On-Hold
+    color: D6FFFA
+    description: This item has been put on hold. Can be revisited in future.
+  - name: priority/blocker
+    color: ff0f0f
+    description: Affected feature is completely inoperable
+  - name: priority/critical
+    color: ededed
+  - name: priority/high
+    color: ff4545
+    description: Affected feature is broken
+  - name: priority/low
+    color: ffc2c2
+    description: Feature needs improvement, not urgent
+  - name: priority/medium
+    color: ff8383
+    description: Feature is broken, workaround available
+  - name: provider/avs
+    color: f9d0c4
+    description: crossplane-provider-avs related topics
+  - name: provider/dynatrace
+    color: 006b75
+  - name: region
+    color: 4287f5
+    description: 🌍 Epic coordinating roll-out to new region
+  - name: requires/author-action
+    color: FFA86C
+    description: Requires more input from issue creator.
+  - name: sig/core
+    color: 00a541
+    description: All topics related to the special interests group openMCP core
+  - name: sig/extensibility
+    color: 76a3e0
+    description: All topics related to special interests group openMCP extensibility
+  - name: sig/operations
+    color: d576e0
+    description: All topics related to operating this stack.
+  - name: status/accepted
+    color: fef2c0
+    description: Issue was accepted as something we need to work on
+  - name: status/external-action
+    color: fef2c0
+    description: Issue has external dependency
+  - name: 📚 needs/user-assistance
+    color: c63f7b
+    description: Ask User-Assitance to get involved and support on wording, language etc. around this issue.
+teams:
+  - name: ghas-admin-security-validation-and-testing
+    permission: pull
+  - name: cloud-orchestrator-global-stakeholder-issues
+    permission: pull
+milestones:
+  - title: 2023-Q1
+    state: open
+  - title: 2023-Q2
+    state: open
+  - title: 2023-Q3
+    state: open
+  - title: 2023-Q4
+    state: open
+  - title: 2024-Q1
+    state: open
+  - title: 2024-Q2
+    state: open
+  - title: 2024-Q3
+    state: open
+  - title: 2024-Q4
+    state: open
+rulesets:
+  - name: 'Sentria blockers: main (511aae8b2c82)'
+    target: branch
+    enforcement: active
+    conditions:
+      ref_name:
+        exclude: []
+        include:
+          - refs/heads/main
+    rules:
+      - type: deletion
+      - type: non_fast_forward
+      - type: pull_request
+        parameters:
+          required_approving_review_count: 1
+          dismiss_stale_reviews_on_push: true
+          require_code_owner_review: false
+          require_last_push_approval: true
+          required_review_thread_resolution: true
+          allowed_merge_methods:
+            - merge
+            - squash
+            - rebase
+    bypass_actors: []

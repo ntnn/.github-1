@@ -1,0 +1,119 @@
+repository:
+  name: docs
+  description: Technical documentation for OpenMCP
+  homepage: ''
+  private: true
+  visibility: private
+  has_issues: true
+  has_projects: false
+  has_wiki: false
+  has_downloads: true
+  is_template: false
+  default_branch: main
+  allow_squash_merge: true
+  allow_merge_commit: false
+  allow_rebase_merge: false
+  allow_auto_merge: true
+  delete_branch_on_merge: true
+  allow_update_branch: false
+  squash_merge_commit_title: COMMIT_OR_PR_TITLE
+  squash_merge_commit_message: COMMIT_MESSAGES
+  merge_commit_title: MERGE_MESSAGE
+  merge_commit_message: PR_TITLE
+  web_commit_signoff_required: false
+  archived: false
+  security_and_analysis:
+    advanced_security:
+      status: enabled
+    secret_scanning:
+      status: enabled
+    secret_scanning_push_protection:
+      status: enabled
+    dependabot_security_updates:
+      status: disabled
+    secret_scanning_non_provider_patterns:
+      status: enabled
+labels:
+  - name: bug
+    color: d73a4a
+    description: Something isn't working
+  - name: documentation
+    color: 0075ca
+    description: Improvements or additions to documentation
+  - name: duplicate
+    color: cfd3d7
+    description: This issue or pull request already exists
+  - name: enhancement
+    color: a2eeef
+    description: New feature or request
+  - name: good first issue
+    color: 7057ff
+    description: Good for newcomers
+  - name: help wanted
+    color: '008672'
+    description: Extra attention is needed
+  - name: invalid
+    color: e4e669
+    description: This doesn't seem right
+  - name: question
+    color: d876e3
+    description: Further information is requested
+  - name: wontfix
+    color: ffffff
+    description: This will not be worked on
+teams:
+  - name: ghas-admin-security-validation-and-testing
+    permission: pull
+branches:
+  - name: main
+    protection:
+      required_status_checks:
+        strict: false
+        checks: []
+      restrictions:
+        users_url: https://github.tools.sap/api/v3/repos/openmcp/docs/branches/main/protection/restrictions/users
+        teams_url: https://github.tools.sap/api/v3/repos/openmcp/docs/branches/main/protection/restrictions/teams
+        apps_url: https://github.tools.sap/api/v3/repos/openmcp/docs/branches/main/protection/restrictions/apps
+        users: []
+        teams: []
+        apps: []
+      required_pull_request_reviews:
+        dismiss_stale_reviews: true
+        require_code_owner_reviews: false
+        require_last_push_approval: false
+        required_approving_review_count: 1
+        bypass_pull_request_allowances:
+          apps: []
+          teams: []
+          users: []
+      required_signatures: false
+      enforce_admins: false
+      required_linear_history: false
+      allow_force_pushes: false
+      allow_deletions: false
+      block_creations: true
+      required_conversation_resolution: false
+      lock_branch: false
+      allow_fork_syncing: false
+rulesets:
+  - name: 'Sentria blockers: main (1484ebfe5f16)'
+    target: branch
+    enforcement: active
+    conditions:
+      ref_name:
+        exclude: []
+        include:
+          - refs/heads/main
+    rules:
+      - type: pull_request
+        parameters:
+          required_approving_review_count: 0
+          dismiss_stale_reviews_on_push: false
+          require_code_owner_review: false
+          require_last_push_approval: true
+          required_review_thread_resolution: true
+          allowed_merge_methods:
+            - merge
+            - squash
+            - rebase
+    bypass_actors: []

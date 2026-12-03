@@ -1,0 +1,511 @@
+repository:
+  name: laaswitcher
+  description: The LaaS Switcher is a small command-line utility to switch between clusters belonging to a LaaS landscape. It assumes that the LaaS landscape. It uses Gardener and gardenctl to switch between kubeconfigs.
+  private: true
+  visibility: private
+  has_issues: true
+  has_projects: true
+  has_wiki: true
+  has_downloads: true
+  is_template: false
+  default_branch: main
+  allow_squash_merge: true
+  allow_merge_commit: true
+  allow_rebase_merge: true
+  allow_auto_merge: false
+  delete_branch_on_merge: false
+  allow_update_branch: false
+  squash_merge_commit_title: COMMIT_OR_PR_TITLE
+  squash_merge_commit_message: COMMIT_MESSAGES
+  merge_commit_title: MERGE_MESSAGE
+  merge_commit_message: PR_TITLE
+  web_commit_signoff_required: false
+  archived: false
+  security_and_analysis:
+    advanced_security:
+      status: enabled
+    secret_scanning:
+      status: enabled
+    secret_scanning_push_protection:
+      status: enabled
+    dependabot_security_updates:
+      status: disabled
+    secret_scanning_non_provider_patterns:
+      status: enabled
+labels:
+  - name: area/audit-logging
+    color: 0052cc
+    description: Audit logging related
+  - name: area/auto-scaling
+    color: 0052cc
+    description: Auto-scaling (CA/HPA/VPA/HVPA, predominantly control plane, but also otherwise) related
+  - name: area/backup
+    color: 0052cc
+    description: Backup related
+  - name: area/compliance
+    color: 0052cc
+    description: Compliance related
+  - name: area/control-plane
+    color: 0052cc
+    description: Control plane related
+  - name: area/control-plane-migration
+    color: 0052cc
+    description: Control plane migration related
+  - name: area/cost
+    color: 0052cc
+    description: Cost related
+  - name: area/delivery
+    color: 0052cc
+    description: Delivery related
+  - name: area/dev-productivity
+    color: 0052cc
+    description: Developer productivity related (how to improve development)
+  - name: area/disaster-recovery
+    color: 0052cc
+    description: Disaster recovery related
+  - name: area/documentation
+    color: 0052cc
+    description: Documentation related
+  - name: area/high-availability
+    color: 0052cc
+    description: High availability related
+  - name: area/ipcei
+    color: 0052cc
+    description: IPCEI (Important Project of Common European Interest)
+  - name: area/logging
+    color: 0052cc
+    description: Logging related
+  - name: area/metering
+    color: 0052cc
+    description: Metering related
+  - name: area/monitoring
+    color: 0052cc
+    description: Monitoring (including availability monitoring and alerting) related
+  - name: area/networking
+    color: 0052cc
+    description: Networking related
+  - name: area/open-source
+    color: 0052cc
+    description: Open Source (community, enablement, contributions, conferences, CNCF, etc.) related
+  - name: area/ops-productivity
+    color: 0052cc
+    description: Operator productivity related (how to improve operations)
+  - name: area/os
+    color: 0052cc
+    description: Operation system related
+  - name: area/performance
+    color: 0052cc
+    description: Performance (across all domains, such as control plane, networking, storage, etc.) related
+  - name: area/quality
+    color: 0052cc
+    description: Output qualification (tests, checks, scans, automation in general, etc.) related
+  - name: area/robustness
+    color: 0052cc
+    description: Robustness, reliability, resilience related
+  - name: area/scalability
+    color: 0052cc
+    description: Scalability related
+  - name: area/security
+    color: 0052cc
+    description: Security related
+  - name: area/storage
+    color: 0052cc
+    description: Storage related
+  - name: area/testing
+    color: 0052cc
+    description: Testing related
+  - name: area/usability
+    color: 0052cc
+    description: Usability related
+  - name: area/user-management
+    color: 0052cc
+    description: User-management related
+  - name: component/cicd
+    color: 25399e
+    description: Continuous integration/delivery (tooling and processes)
+  - name: component/dashboard
+    color: 25399e
+    description: Gardener Dashboard
+  - name: component/documentation
+    color: 25399e
+    description: Gardener Documentation
+  - name: component/etcd-backup-restore
+    color: 25399e
+    description: ETCD Backup & Restore
+  - name: component/etcd-druid
+    color: 25399e
+    description: ETCD Druid
+  - name: component/gardenctl
+    color: 25399e
+    description: Gardener CLI
+  - name: component/gardener
+    color: 25399e
+    description: Gardener
+  - name: component/hvpa
+    color: 25399e
+    description: HVPA
+  - name: component/kubify
+    color: 25399e
+    description: Kubify
+  - name: component/landscaper
+    color: 25399e
+    description: Landscape Installer
+  - name: component/mcm
+    color: 25399e
+    description: Machine Controller Manager (including Node Problem Detector, Cluster Auto Scaler, etc.)
+  - name: component/resource-manager
+    color: 25399e
+    description: Gardener resource manager
+  - name: component/tm
+    color: 25399e
+    description: Test machinery (tooling and processes)
+  - name: effort/1d
+    color: bfdadc
+    description: Effort for issue is around 1 day
+  - name: effort/1m
+    color: bfdadc
+    description: Effort for issue is around 1 month
+  - name: effort/1w
+    color: bfdadc
+    description: Effort for issue is around 1 week
+  - name: effort/1y
+    color: bfdadc
+    description: Effort for issue is around 1 year
+  - name: effort/2d
+    color: bfdadc
+    description: Effort for issue is around 2 days
+  - name: effort/2m
+    color: bfdadc
+    description: Effort for issue is around 2 months
+  - name: effort/2w
+    color: bfdadc
+    description: Effort for issue is around 2 weeks
+  - name: effort/3m
+    color: bfdadc
+    description: Effort for issue is around 3 months
+  - name: effort/6m
+    color: bfdadc
+    description: Effort for issue is around 6 months
+  - name: effort/9m
+    color: bfdadc
+    description: Effort for issue is around 9 months
+  - name: exp/beginner
+    color: d4c5f9
+    description: Issue that requires only basic skills
+  - name: exp/expert
+    color: d4c5f9
+    description: Issue that requires expert level knowledge
+  - name: exp/intermediate
+    color: d4c5f9
+    description: Issue that requires some project experience
+  - name: hotfix/canary
+    color: eeeeee
+    description: Hotfix the canary landscape
+  - name: hotfix/live
+    color: eeeeee
+    description: Hotfix the live landscape
+  - name: hotfix/staging
+    color: eeeeee
+    description: Hotfix the staging landscape
+  - name: kind/api-change
+    color: eb6420
+    description: API change with impact on API users
+  - name: kind/bug
+    color: e11d21
+    description: Bug
+  - name: kind/cleanup
+    color: c7def8
+    description: Something that is not needed anymore and can be cleaned up
+  - name: kind/consulting
+    color: 33cc3f
+    description: Consulting (requiring support to solve a problem)
+  - name: kind/discussion
+    color: c7def8
+    description: Discussion (enaging others in deciding about multiple options)
+  - name: kind/enhancement
+    color: c7def8
+    description: Enhancement, improvement, extension
+  - name: kind/epic
+    color: c7def8
+    description: Large multi-story topic
+  - name: kind/flake
+    color: f7c6c7
+    description: Tracking or fixing a flaky test
+  - name: kind/impediment
+    color: eb6420
+    description: Something that impedes developers, operators, users or others in their work
+  - name: kind/poc
+    color: c7def8
+    description: Proof of concept or prototype
+  - name: kind/post-mortem
+    color: e11d21
+    description: Bug that requires deeper analysis after immediate issues were resolved (usually after downtime)
+  - name: kind/question
+    color: c7def8
+    description: Question (asking for help, advice, or technical detail)
+  - name: kind/rca
+    color: e11d21
+    description: Outage that requires root cause analysis after issues were mitigated (usually after downtime)
+  - name: kind/regression
+    color: e11d21
+    description: Bug that hit us already in the past and that is reappearing/requires a proper solution
+  - name: kind/roadmap
+    color: 4c38a5
+    description: Roadmap BLI
+  - name: kind/task
+    color: c7def8
+    description: General task
+  - name: kind/technical-debt
+    color: eb6420
+    description: Something that is only solved on the surface, but requires more (re)work to be done properly
+  - name: kind/test
+    color: c7def8
+    description: Test
+  - name: lifecycle/icebox
+    color: e5fefc
+    description: Temporarily on hold (will not age; may have dependencies, lack priority, miss feedback, etc.)
+  - name: lifecycle/rotten
+    color: '795548'
+    description: Nobody worked on this for 12 months (final aging stage)
+  - name: lifecycle/stale
+    color: ce7925
+    description: Nobody worked on this for 6 months (will further age)
+  - name: merge/keep-commits
+    color: 4c38a5
+    description: Should not be merged via 'Squash and merge' to keep separate commits
+  - name: merge/squash
+    color: 4c38a5
+    description: Should be merged via 'Squash and merge'
+  - name: needs/changes
+    color: fef2c0
+    description: Needs (more) changes
+  - name: needs/cherry-pick
+    color: fef2c0
+    description: Needs to be cherry-picked to older version
+  - name: needs/documentation
+    color: fef2c0
+    description: Needs (more) documentation
+  - name: needs/help
+    color: fef2c0
+    description: Needs help by someone else
+  - name: needs/keep-open
+    color: fef2c0
+    description: Needs to keep the issue open, no auto close
+  - name: needs/lgtm
+    color: fef2c0
+    description: Needs approval for merging
+  - name: needs/ok-to-test
+    color: fef2c0
+    description: Needs approval for testing (check PR in detail before setting this label because PR is run on CI/CD)
+  - name: needs/rebase
+    color: fef2c0
+    description: Needs git rebase
+  - name: needs/release-notes
+    color: fef2c0
+    description: Needs (proper) release notes
+  - name: needs/review
+    color: fef2c0
+    description: Needs review
+  - name: needs/second-opinion
+    color: fef2c0
+    description: Needs second review by someone else
+  - name: needs/tests
+    color: fef2c0
+    description: Needs (more) tests
+  - name: os/garden-linux
+    color: 187c00
+    description: Related to Garden Linux OS
+  - name: os/suse-chost
+    color: 187c00
+    description: Related to SUSE Container Host OS
+  - name: os/ubuntu
+    color: 187c00
+    description: Related to Ubuntu OS
+  - name: platform/alicloud
+    color: 006b75
+    description: Alicloud platform/infrastructure
+  - name: platform/aws
+    color: 006b75
+    description: Amazon web services platform/infrastructure
+  - name: platform/aws-gov
+    color: 006b75
+    description: Amazon web services (government) platform/infrastructure
+  - name: platform/azure
+    color: 006b75
+    description: Microsoft Azure platform/infrastructure
+  - name: platform/converged-cloud
+    color: 006b75
+    description: Converged Cloud (CC) platform/infrastructure
+  - name: platform/equinix-metal
+    color: 006b75
+    description: Equinix Metal platform/infrastructure (previously Packet)
+  - name: platform/gcp
+    color: 006b75
+    description: Google cloud platform/infrastructure
+  - name: platform/gmp
+    color: 006b75
+    description: GMP (SEN) platform/infrastructure
+  - name: platform/kubevirt
+    color: 006b75
+    description: Container Native Virtualization (CNV) KubeVirt platform/infrastructure
+  - name: platform/metal
+    color: 006b75
+    description: Bare metal platform/infrastructure
+  - name: platform/openstack
+    color: 006b75
+    description: OpenStack platform/infrastructure
+  - name: platform/vsphere
+    color: 006b75
+    description: VMware vSphere platform/infrastructure
+  - name: priority/1
+    color: e11d21
+    description: Priority (lower number equals higher priority)
+  - name: priority/2
+    color: e54014
+    description: Priority (lower number equals higher priority)
+  - name: priority/3
+    color: e96f0b
+    description: Priority (lower number equals higher priority)
+  - name: priority/4
+    color: ec9a04
+    description: Priority (lower number equals higher priority)
+  - name: priority/5
+    color: fbca04
+    description: Priority (lower number equals higher priority)
+  - name: priority/blocker
+    color: e11d21
+    description: Needs to be resolved now, because it breaks the service
+  - name: priority/critical
+    color: e54014
+    description: Needs to be resolved soon, because it impacts users negatively
+  - name: reviewed/do-not-merge
+    color: e11d21
+    description: Has no approval for merging as it may break things, be of poor quality or have (ext.) dependencies
+  - name: reviewed/lgtm
+    color: 33cc3f
+    description: Has approval for merging
+  - name: reviewed/ok-to-test
+    color: 33cc3f
+    description: Has approval for testing (check PR in detail before setting this label because PR is run on CI/CD)
+  - name: size/l
+    color: bfdadc
+    description: Size of pull request is large (see gardener-robot robot/bots/size.py)
+  - name: size/m
+    color: bfdadc
+    description: Size of pull request is medium (see gardener-robot robot/bots/size.py)
+  - name: size/s
+    color: bfdadc
+    description: Size of pull request is small (see gardener-robot robot/bots/size.py)
+  - name: size/xl
+    color: bfdadc
+    description: Size of pull request is huge (see gardener-robot robot/bots/size.py)
+  - name: size/xs
+    color: bfdadc
+    description: Size of pull request is tiny (see gardener-robot robot/bots/size.py)
+  - name: status/accepted
+    color: fef2c0
+    description: Issue was accepted as something we need to work on
+  - name: status/author-action
+    color: fef2c0
+    description: Issue requires issue author action
+  - name: status/blocked
+    color: '795548'
+    description: Issue is blocked (e.g. because of dependencies)
+  - name: status/closed
+    color: fef2c0
+    description: Issue is closed (either delivered or triaged)
+  - name: status/external-action
+    color: fef2c0
+    description: Issue has external dependency
+  - name: status/in-delivery
+    color: fef2c0
+    description: Issue is in delivery/deployment
+  - name: status/in-progress
+    color: fef2c0
+    description: Issue is in progress/work
+  - name: status/new
+    color: fef2c0
+    description: Issue is new and unprocessed
+  - name: status/on-hold
+    color: fef2c0
+    description: Issue on hold (e.g. because work was suspended)
+  - name: status/overdue
+    color: '795548'
+    description: Issue is overdue (i.e. the allotted time expressed through `effort` lapsed)
+  - name: status/under-investigation
+    color: fef2c0
+    description: Issue is under investigation
+  - name: topology/garden
+    color: 66b5c1
+    description: Affects Garden clusters
+  - name: topology/seed
+    color: 66b5c1
+    description: Affects Seed clusters
+  - name: topology/shoot
+    color: 66b5c1
+    description: Affects Shoot clusters
+  - name: topology/soil
+    color: 66b5c1
+    description: Affects Soil clusters
+  - name: triage/consulting
+    color: eeeeee
+    description: We helped the inquirer
+  - name: triage/duplicate
+    color: eeeeee
+    description: We have already a duplicate of this
+  - name: triage/invalid
+    color: eeeeee
+    description: We do not understand this
+  - name: triage/not-reproducible
+    color: eeeeee
+    description: We cannot reproduce this
+  - name: triage/upstream
+    color: eeeeee
+    description: The issue is not on our side but in an upstream project (e.g. k/k)
+  - name: triage/wont-fix
+    color: eeeeee
+    description: We will not fix this
+teams:
+  - name: ghas-admin-security-validation-and-testing
+    permission: pull
+milestones:
+  - title: 2023-Q1
+    state: open
+  - title: 2023-Q2
+    state: open
+  - title: 2023-Q3
+    state: open
+  - title: 2023-Q4
+    state: open
+  - title: 2024-Q1
+    state: open
+  - title: 2024-Q2
+    state: open
+  - title: 2024-Q3
+    state: open
+  - title: 2024-Q4
+    state: open
+rulesets:
+  - name: 'Sentria blockers: main (511aae8b2c82)'
+    target: branch
+    enforcement: active
+    conditions:
+      ref_name:
+        exclude: []
+        include:
+          - refs/heads/main
+    rules:
+      - type: deletion
+      - type: non_fast_forward
+      - type: pull_request
+        parameters:
+          required_approving_review_count: 1
+          dismiss_stale_reviews_on_push: true
+          require_code_owner_review: false
+          require_last_push_approval: true
+          required_review_thread_resolution: true
+          allowed_merge_methods:
+            - merge
+            - squash
+            - rebase
+    bypass_actors: []

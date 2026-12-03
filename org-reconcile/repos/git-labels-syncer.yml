@@ -1,36 +1,7 @@
 repository:
-  name: git-labels-syncer
   private: true
-  visibility: private
-  has_issues: true
   has_projects: true
   has_wiki: true
-  has_downloads: true
-  is_template: false
-  default_branch: main
-  allow_squash_merge: true
-  allow_merge_commit: true
-  allow_rebase_merge: true
-  allow_auto_merge: false
-  delete_branch_on_merge: false
-  allow_update_branch: false
-  squash_merge_commit_title: COMMIT_OR_PR_TITLE
-  squash_merge_commit_message: COMMIT_MESSAGES
-  merge_commit_title: MERGE_MESSAGE
-  merge_commit_message: PR_TITLE
-  web_commit_signoff_required: false
-  archived: false
-  security_and_analysis:
-    advanced_security:
-      status: enabled
-    secret_scanning:
-      status: enabled
-    secret_scanning_push_protection:
-      status: enabled
-    dependabot_security_updates:
-      status: disabled
-    secret_scanning_non_provider_patterns:
-      status: enabled
 labels:
   - name: area/audit-logging
     color: 0052cc
@@ -461,9 +432,6 @@ labels:
   - name: triage/wont-fix
     color: eeeeee
     description: We will not fix this
-teams:
-  - name: ghas-admin-security-validation-and-testing
-    permission: pull
 milestones:
   - title: 2023-Q1
     state: open
@@ -481,27 +449,3 @@ milestones:
     state: open
   - title: 2024-Q4
     state: open
-rulesets:
-  - name: 'Sentria blockers: main (511aae8b2c82)'
-    target: branch
-    enforcement: active
-    conditions:
-      ref_name:
-        exclude: []
-        include:
-          - refs/heads/main
-    rules:
-      - type: deletion
-      - type: non_fast_forward
-      - type: pull_request
-        parameters:
-          required_approving_review_count: 1
-          dismiss_stale_reviews_on_push: true
-          require_code_owner_review: false
-          require_last_push_approval: true
-          required_review_thread_resolution: true
-          allowed_merge_methods:
-            - merge
-            - squash
-            - rebase
-    bypass_actors: []

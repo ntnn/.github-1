@@ -1,68 +1,6 @@
 repository:
-  name: bot
-  homepage: ''
   private: true
-  visibility: private
-  has_issues: true
   has_projects: true
-  has_wiki: false
-  has_downloads: true
-  is_template: false
-  default_branch: main
-  allow_squash_merge: true
-  allow_merge_commit: false
-  allow_rebase_merge: false
-  allow_auto_merge: true
-  delete_branch_on_merge: true
-  allow_update_branch: true
-  squash_merge_commit_title: COMMIT_OR_PR_TITLE
-  squash_merge_commit_message: COMMIT_MESSAGES
-  merge_commit_title: MERGE_MESSAGE
-  merge_commit_message: PR_TITLE
-  web_commit_signoff_required: false
-  archived: false
-  security_and_analysis:
-    advanced_security:
-      status: enabled
-    secret_scanning:
-      status: enabled
-    secret_scanning_push_protection:
-      status: enabled
-    dependabot_security_updates:
-      status: disabled
-    secret_scanning_non_provider_patterns:
-      status: enabled
-labels:
-  - name: bug
-    color: d73a4a
-    description: Something isn't working
-  - name: documentation
-    color: 0075ca
-    description: Improvements or additions to documentation
-  - name: duplicate
-    color: cfd3d7
-    description: This issue or pull request already exists
-  - name: enhancement
-    color: a2eeef
-    description: New feature or request
-  - name: good first issue
-    color: 7057ff
-    description: Good for newcomers
-  - name: help wanted
-    color: '008672'
-    description: Extra attention is needed
-  - name: invalid
-    color: e4e669
-    description: This doesn't seem right
-  - name: question
-    color: d876e3
-    description: Further information is requested
-  - name: wontfix
-    color: ffffff
-    description: This will not be worked on
-teams:
-  - name: ghas-admin-security-validation-and-testing
-    permission: pull
 environments:
   - name: piper acceptance
     wait_timer: 0
@@ -95,8 +33,6 @@ rulesets:
         include:
           - ~DEFAULT_BRANCH
     rules:
-      - type: deletion
-      - type: non_fast_forward
       - type: required_status_checks
         parameters:
           strict_required_status_checks_policy: false
@@ -110,24 +46,3 @@ rulesets:
       - actor_id: 2
         actor_type: RepositoryRole
         bypass_mode: always
-  - name: 'Sentria blockers: main (32889cfa0593)'
-    target: branch
-    enforcement: active
-    conditions:
-      ref_name:
-        exclude: []
-        include:
-          - refs/heads/main
-    rules:
-      - type: pull_request
-        parameters:
-          required_approving_review_count: 1
-          dismiss_stale_reviews_on_push: true
-          require_code_owner_review: false
-          require_last_push_approval: true
-          required_review_thread_resolution: true
-          allowed_merge_methods:
-            - merge
-            - squash
-            - rebase
-    bypass_actors: []
